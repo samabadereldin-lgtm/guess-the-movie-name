@@ -1,0 +1,9 @@
+{
+  "appId": "com.samabadereldin.guessthemovie",
+  "appName": "Guess the movie name",
+  "webDir": "www",
+  "server": {
+    "url": "https://samabadereldin-lgtm.github.io/guess-the-movie-name/",
+    "cleartext": true
+  }
+}
