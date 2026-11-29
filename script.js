@@ -1083,3 +1083,50 @@ function endGame() {
     messageElement.innerText = t.gameOver + score;
     messageElement.style.color = "var(--danger)";
 }
+const translations = {
+  ar: {
+    langBtn: "English",
+    hintBtn: "تلميح",
+    coinsBtn: "عملات مجانية",
+    helpBtn: "مساعدة"
+  },
+  en: {
+    langBtn: "العربية",
+    hintBtn: "Hint",
+    coinsBtn: "Free Coins",
+    helpBtn: "Help"
+  }
+};
+
+// قراءة اللغة المحفوظة أو الافتراضية (عربي)
+let currentLang = localStorage.getItem("gameLang") || "ar";
+
+function applyLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "ar";
+  localStorage.setItem("gameLang", currentLang);
+
+  // تغيير اتجاه الصفحة واللغة
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  // تحديث نص كل زر يحمل data-i18n
+  const dict = translations[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+// تشغيل اللغة عند فتح الصفحة
+applyLanguage(currentLang);
+
+// تبديل اللغة عند الضغط على زر تبديل اللغة
+const langToggleBtn = document.getElementById("langToggleBtn");
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", () => {
+    const nextLang = currentLang === "ar" ? "en" : "ar";
+    applyLanguage(nextLang);
+  });
+}
