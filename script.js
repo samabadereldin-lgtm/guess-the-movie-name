@@ -1130,3 +1130,104 @@ if (langToggleBtn) {
     applyLanguage(nextLang);
   });
 }
+const REWARDED_TEST_AD_ID = "ca-app-pub-3940256099942544/5224354917";
+
+const translations = {
+  ar: {
+    langBtn: "English",
+    hintBtn: "تلميح",
+    coinsBtn: "عملات مجانية",
+    helpBtn: "مساعدة",
+    watchAdHint: "شاهد إعلان للحصول على مكافأة",
+    adNotReady: "الإعلانات بالمكافأة تعمل داخل تطبيق الأندرويد.",
+    adFailed: "تعذر عرض الإعلان حالياً، حاولي مرة أخرى بعد قليل.",
+    rewardSuccess: "تم منحك المكافأة بنجاح!"
+  },
+  en: {
+    langBtn: "العربية",
+    hintBtn: "Hint",
+    coinsBtn: "Free Coins",
+    helpBtn: "Help",
+    watchAdHint: "Watch Ad for a Reward",
+    adNotReady: "Rewarded ads are available inside the Android app.",
+    adFailed: "Couldn't load the ad right now. Please try again shortly.",
+    rewardSuccess: "Reward granted successfully!"
+  }
+};
+
+let currentLang = localStorage.getItem("gameLang") || "ar";
+let coins = Number(localStorage.getItem("gameCoins") || 0);
+
+function applyLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "ar";
+  localStorage.setItem("gameLang", currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  const dict = translations[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+function getCapacitorAdMob() {
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+    return window.Capacitor.Plugins.AdMob;
+  }
+  return null;
+}
+
+async function showRewardedAdForHelp(buttonEl, onRewardGranted) {
+  const dict = translations[currentLang];
+  const AdMob = getCapacitorAdMob();
+
+  if (!AdMob) {
+    alert(dict.adNotReady);
+    return;
+  }
+
+  if (buttonEl) buttonEl.disabled = true;
+
+  try {
+    await AdMob.initialize({ initializeForTesting: true });
+    await AdMob.prepareRewardVideoAd({
+      adId: REWARDED_TEST_AD_ID,
+      isTesting: true
+    });
+
+    const rewardItem = await AdMob.showRewardVideoAd();
+    if (rewardItem && typeof onRewardGranted === "function") {
+      onRewardGranted(rewardItem);
+    }
+  } catch (error) {
+    console.log("Rewarded ad error:", error);
+    alert(dict.adFailed);
+  } finally {
+    if (buttonEl) buttonEl.disabled = false;
+  }
+}
+
+function grantReward(amount = 50) {
+  coins += amount;
+  localStorage.setItem("gameCoins", String(coins));
+  alert(translations[currentLang].rewardSuccess);
+}
+
+applyLanguage(currentLang);
+
+const langToggleBtn = document.getElementById("langToggleBtn");
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", () => {
+    applyLanguage(currentLang === "ar" ? "en" : "ar");
+  });
+}
+
+const rewardBtn = document.getElementById("coinsBtn");
+if (rewardBtn) {
+  rewardBtn.addEventListener("click", () => {
+    showRewardedAdForHelp(rewardBtn, () => grantReward(50));
+  });
+}
