@@ -9,22 +9,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-     <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
     <div class="top-bar">
         <button id="globalHomeBtn" class="top-btn">
             🏠 Home
         </button>
-    
+
         <div class="top-info">
             ❤️ <span id="topLives">3</span>
         </div>
-    
+
         <div class="top-info">
             <span class="coin-shape">🪙</span> <span id="topCoins">0</span>
         </div>
-    
+
         <button id="settingsBtn" class="top-btn">
             ⚙️
         </button>
@@ -67,7 +67,7 @@
 
     <div class="game-container" id="gameBox" style="display:none;">
         <button id="homeGameBtn" class="home-back-btn" style="display:none;">🏠 Home</button>
-        
+
         <div class="dashboard">
             <div class="dash-card">
                 <div class="dash-label" id="labelTimer">الوقت المتبقي</div>
@@ -101,7 +101,7 @@
         </div>
 
         <h1 id="mainTitle">تحدي الأفلام الأركيد</h1>
-        
+
         <div class="emoji-box" id="emojiContainer">🎬</div>
 
         <div class="input-wrapper">
@@ -121,6 +121,21 @@
             </button>
             <button id="skipBtn" class="action-btn skip-btn">
                 <i class="fa-solid fa-forward"></i> <span id="skipBtnText">تخطي (80🪙)</span>
+            </button>
+        </div>
+
+        <div class="extra-ad-controls">
+            <button id="freeHintAdBtn" type="button" class="extra-btn hint-extra-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span id="freeHintAdText">تلميح مجاني (إعلان)</span>
+            </button>
+            <button id="adCoinsBtn" type="button" class="extra-btn coins-extra-btn">
+                <i class="fa-solid fa-play-circle"></i>
+                <span id="adCoinsText">عملات مجانية (+50🪙)</span>
+            </button>
+            <button id="freeSkipAdBtn" type="button" class="extra-btn skip-extra-btn">
+                <i class="fa-solid fa-forward-step"></i>
+                <span id="freeSkipAdText">تخطي مجاني (إعلان)</span>
             </button>
         </div>
 
@@ -204,16 +219,10 @@
         </div>
     </div>
 
-    <button id="switchUserBtn" class="action-btn">👤 تغيير اللاعب</button>
-    <div class="top-bar">
-    <button id="langToggleBtn" data-i18n="langBtn">English</button>
-  </div>
+    <div class="switch-user-wrapper">
+        <button id="switchUserBtn" type="button" class="action-btn switch-player-btn">👤 تغيير اللاعب</button>
+    </div>
 
-  <div class="controls">
-    <button id="hintBtn" data-i18n="hintBtn">تلميح</button>
-    <button id="coinsBtn" data-i18n="coinsBtn">عملات مجانية</button>
-    <button id="helpBtn" data-i18n="helpBtn">مساعدة</button>
-  </div>
     <script src="script.js"></script>
 </body>
 </html>
