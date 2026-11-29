@@ -21,10 +21,15 @@ const translations = {
         startBtn: "دخول والبدء 🚀",
         fillAlert: "يرجى كتابة الاسم والعمر بشكل صحيح!",
         switchUserBtn: "👤 تغيير اللاعب",
-        watchAdCoins: "🎬 إعلان (+50 عملة)",
+        freeHintAdText: "تلميح مجاني (إعلان)",
+        adCoinsText: "عملات مجانية (+50🪙)",
+        freeSkipAdText: "تخطي مجاني (إعلان)",
+        notEnoughCoins: "❌ رصيد العملات غير كافٍ!",
         adNotReady: "الإعلانات بالمكافأة تعمل داخل تطبيق الأندرويد.",
         adFailed: "تعذر عرض الإعلان حالياً، حاولي مرة أخرى بعد قليل.",
-        rewardSuccess: "🎉 حصلت على +50 عملة!"
+        rewardCoinsSuccess: "🎉 حصلت على +50 عملة!",
+        rewardHintSuccess: "💡 تلميح مجاني: ",
+        rewardSkipSuccess: "⏭️ تم تخطي السؤال مجاناً بعد مشاهدة الإعلان!"
     },
     en: {
         title: "🔥 Movie Arcade Challenge 🔥",
@@ -48,17 +53,22 @@ const translations = {
         startBtn: "Login & Play 🚀",
         fillAlert: "Please enter a valid name and age!",
         switchUserBtn: "👤 Switch Player",
-        watchAdCoins: "🎬 Ad (+50 Coins)",
+        freeHintAdText: "Free Hint (Ad)",
+        adCoinsText: "Free Coins (+50🪙)",
+        freeSkipAdText: "Free Skip (Ad)",
+        notEnoughCoins: "❌ Not enough coins!",
         adNotReady: "Rewarded ads are available inside the Android app.",
         adFailed: "Couldn't load the ad right now. Please try again shortly.",
-        rewardSuccess: "🎉 You earned +50 coins!"
+        rewardCoinsSuccess: "🎉 You earned +50 coins!",
+        rewardHintSuccess: "💡 Free Hint: ",
+        rewardSkipSuccess: "⏭️ Question skipped for free after watching the ad!"
     }
 };
 
 const databaseAr = [
     { hints: ["👥", "💰", "🚔"], answer: "ولاد رزق", extraHint: "أعظم فيلم أكشن مصري عن 5 أخوات" },
     { hints: ["🐘", "💊", "👁️"], answer: "الفيل الأزرق", extraHint: "كريم عبد العزيز وغرفة رقم 7" },
-    { hints: ["🏝️", "🤠", "🔫"], answer: "الجزيرة", extraHint: " منصور الحفني" },
+    { hints: ["🏝️", "🤠", "🔫"], answer: "الجزيرة", extraHint: "منصور الحفني" },
     { hints: ["🕶️", "👮", "😂"], answer: "البدلة", extraHint: "تامر حسني وأكرم حسني متنكرين كضباط" },
     { hints: ["🎓", "😂", "🇺🇸"], answer: "صعيدي في الجامعة الأمريكية", extraHint: "خلف الدهشوري خلف" },
     { hints: ["🕶️", "🦾", "⚡"], answer: "إبراهيم الأبيض", extraHint: "فيلم أكشن مصري شهير عن المناطق الشعبية" },
@@ -311,11 +321,6 @@ const databaseSeries = [
     { hints: ["🎭", "🏦", "🇪🇸"], answer: "Money Heist", extraHint: "Professor and Salvador Dali Mask" },
     { hints: ["🚲", "👾", "🔴"], answer: "Stranger Things", extraHint: "Eleven and the Upside Down" },
     { hints: ["🇬🇧", "🚬", "🎩"], answer: "Peaky Blinders", extraHint: "Thomas Shelby in Birmingham" },
-    { hints: ["👨‍🔬", "🧪", "🟢"], answer: "Breaking Bad", extraHint: "Chemistry teacher turns into a high-stakes methamphetamine producer" },
-    { hints: ["👑", "🐉", "⚔️"], answer: "Game of Thrones", extraHint: "Nine noble families fight for control over the mythical land of Westeros" },
-    { hints: ["🎭", "🏦", "🇪🇸"], answer: "Money Heist", extraHint: "The Professor plans two ambitious heists on the Royal Mint of Spain" },
-    { hints: ["🚲", "👾", "🔴"], answer: "Stranger Things", extraHint: "Kids battle supernatural forces and secret government experiments in the 80s" },
-    { hints: ["🇬🇧", "🚬", "🎩"], answer: "Peaky Blinders", extraHint: "Tommy Shelby leads a dangerous crime gang in Birmingham after WWI" },
     { hints: ["🛋️", "☕", "🏢"], answer: "Friends", extraHint: "Six friends navigate life and love in Manhattan" },
     { hints: ["🏢", "📄", "🎥"], answer: "The Office", extraHint: "A mockumentary on a group of typical office workers at Dunder Mifflin" },
     { hints: ["🧟", "🏹", "🏙️"], answer: "The Walking Dead", extraHint: "Survivors try to stay alive in a world overrun by zombies" },
@@ -375,7 +380,7 @@ const databaseMarvel = [
     { hints: ["👁️", "🔮", "🎩"], answer: "Doctor Strange", extraHint: "A former neurosurgeon learns the mystic arts to protect reality" },
     { hints: ["🦝", "🌳", "🎧"], answer: "Guardians of the Galaxy", extraHint: "Star-Lord, Rocket, and Groot team up to save the cosmos" },
     { hints: ["🕷️", "🖤", "🗡️"], answer: "Black Widow", extraHint: "Natasha Romanoff confronts the dark parts of her ledger" },
-    { hints: ["🐜", "🔍", " suit"], answer: "Ant-Man", extraHint: "Scott Lang can shrink in size while increasing in strength" },
+    { hints: ["🐜", "🔍", "🔬"], answer: "Ant-Man", extraHint: "Scott Lang can shrink in size while increasing in strength" },
     { hints: ["🚀", "⭐", "🐱"], answer: "Captain Marvel", extraHint: "Carol Danvers becomes one of the universe's most powerful heroes" },
     { hints: ["⚔️", "💍", "🐉"], answer: "Shang-Chi", extraHint: "Master of Kung Fu confronts his father and the Ten Rings organization" },
     { hints: ["🏹", "🎯", "🎯"], answer: "Hawkeye", extraHint: "Clint Barton teams up with young archer Kate Bishop" },
@@ -449,8 +454,8 @@ const databaseDisney = [
     { hints: ["🦌", "🌲", "🐇"], answer: "Bambi", extraHint: "A young deer grows up in the forest with his animal friends" },
     { hints: ["🧹", "🎩", "🪄"], answer: "Fantasia", extraHint: "Mickey Mouse acts as the Sorcerer's Apprentice in a musical masterpiece" },
     { hints: ["🧚‍♀️", "🏴‍☠️", "🐊"], answer: "Peter Pan", extraHint: "The boy who wouldn't grow up takes Wendy to Neverland" },
-    { hints: ["Sleeping", "💤", "👑"], answer: "Sleeping Beauty", extraHint: "Princess Aurora is cursed to sleep until awakened by true love's kiss" },
-    { hints: ["🐕", "🍝", "🐩"], answer: "Lady and the Tramp", extraHint: "A upper-class Cocker Spaniel falls for a street-smart stray dog" },
+    { hints: ["🛌", "💤", "👑"], answer: "Sleeping Beauty", extraHint: "Princess Aurora is cursed to sleep until awakened by true love's kiss" },
+    { hints: ["🐕", "🍝", "🐩"], answer: "Lady and the Tramp", extraHint: "An upper-class Cocker Spaniel falls for a street-smart stray dog" },
     { hints: ["🐕", "🐾", "🧥"], answer: "101 Dalmatians", extraHint: "Cruella de Vil kidnaps Dalmatian puppies to make a fur coat" },
     { hints: ["🗡️", "🐉", "🌸"], answer: "Mulan", extraHint: "A brave young woman disguises herself as a man to take her father's place in the army" },
     { hints: ["🦍", "🌿", "🥁"], answer: "Tarzan", extraHint: "A man raised by gorillas in the jungle meets Jane and civilization" },
@@ -538,6 +543,9 @@ const autocompleteList = document.getElementById("autocompleteList");
 const submitBtn = document.getElementById("submitBtn");
 const hintBtn = document.getElementById("hintBtn");
 const skipBtn = document.getElementById("skipBtn");
+const freeHintAdBtn = document.getElementById("freeHintAdBtn");
+const adCoinsBtn = document.getElementById("adCoinsBtn");
+const freeSkipAdBtn = document.getElementById("freeSkipAdBtn");
 const messageElement = document.getElementById("message");
 const gameBox = document.getElementById("gameBox");
 const homeScreen = document.getElementById("homeScreen");
@@ -634,7 +642,7 @@ function getCapacitorAdMob() {
     return null;
 }
 
-async function showRewardedAdForCoins(buttonEl, rewardAmount = 50) {
+async function showRewardedAdForReward(buttonEl, onRewardGranted) {
     const t = translations[currentLang];
     const AdMob = getCapacitorAdMob();
 
@@ -654,12 +662,8 @@ async function showRewardedAdForCoins(buttonEl, rewardAmount = 50) {
         });
 
         const rewardItem = await AdMob.showRewardVideoAd();
-        if (rewardItem) {
-            coins += rewardAmount;
-            updateCoinsUI();
-            checkAchievements();
-            messageElement.innerText = t.rewardSuccess;
-            messageElement.style.color = "var(--success)";
+        if (rewardItem && typeof onRewardGranted === "function") {
+            onRewardGranted(rewardItem);
         }
     } catch (error) {
         console.log("Rewarded ad error:", error);
@@ -761,9 +765,42 @@ function setupEventListeners() {
     document.getElementById("modalBtnAr").onclick = () => switchLanguage("ar");
     document.getElementById("modalBtnEn").onclick = () => switchLanguage("en");
 
-    const adCoinsBtn = document.getElementById("adCoinsBtn");
+    // 1. زر عملات مجانية بإعلان (+50 عملة)
     if (adCoinsBtn) {
-        adCoinsBtn.onclick = () => showRewardedAdForCoins(adCoinsBtn, 50);
+        adCoinsBtn.onclick = () => {
+            showRewardedAdForReward(adCoinsBtn, () => {
+                coins += 50;
+                updateCoinsUI();
+                checkAchievements();
+                messageElement.innerText = translations[currentLang].rewardCoinsSuccess;
+                messageElement.style.color = "var(--success)";
+            });
+        };
+    }
+
+    // 2. زر تلميح مجاني بإعلان
+    if (freeHintAdBtn) {
+        freeHintAdBtn.onclick = () => {
+            showRewardedAdForReward(freeHintAdBtn, () => {
+                if (currentPuzzle && currentPuzzle.extraHint) {
+                    messageElement.innerText = translations[currentLang].rewardHintSuccess + currentPuzzle.extraHint;
+                    messageElement.style.color = "var(--amber)";
+                }
+            });
+        };
+    }
+
+    // 3. زر تخطي مجاني بإعلان
+    if (freeSkipAdBtn) {
+        freeSkipAdBtn.onclick = () => {
+            showRewardedAdForReward(freeSkipAdBtn, () => {
+                messageElement.innerText = translations[currentLang].rewardSkipSuccess;
+                messageElement.style.color = "var(--amber)";
+                setTimeout(() => {
+                    nextPuzzle();
+                }, 1000);
+            });
+        };
     }
 
     submitBtn.onclick = checkAnswer;
@@ -841,6 +878,9 @@ function initGame() {
     submitBtn.disabled = false;
     hintBtn.disabled = false;
     skipBtn.disabled = false;
+    if (freeHintAdBtn) freeHintAdBtn.disabled = false;
+    if (adCoinsBtn) adCoinsBtn.disabled = false;
+    if (freeSkipAdBtn) freeSkipAdBtn.disabled = false;
 
     document.getElementById("scoreValue").innerText = score;
     document.getElementById("timerValue").innerText = timeLeft + "s";
@@ -869,14 +909,18 @@ function setupLanguageUI() {
     document.getElementById("hintBtnText").innerText = t.hintBtnText;
     document.getElementById("skipBtnText").innerText = t.skipText;
 
+    const freeHintAdText = document.getElementById("freeHintAdText");
+    const adCoinsText = document.getElementById("adCoinsText");
+    const freeSkipAdText = document.getElementById("freeSkipAdText");
+    if (freeHintAdText) freeHintAdText.innerText = t.freeHintAdText;
+    if (adCoinsText) adCoinsText.innerText = t.adCoinsText;
+    if (freeSkipAdText) freeSkipAdText.innerText = t.freeSkipAdText;
+
     document.getElementById("modalTitle").innerText = t.formTitle;
     document.getElementById("inputUserName").placeholder = t.namePlaceholder;
     document.getElementById("inputUserAge").placeholder = t.agePlaceholder;
     document.getElementById("saveUserBtn").innerText = t.startBtn;
     document.getElementById("switchUserBtn").innerText = t.switchUserBtn;
-
-    const adCoinsBtn = document.getElementById("adCoinsBtn");
-    if (adCoinsBtn) adCoinsBtn.innerText = t.watchAdCoins;
 
     if (currentPuzzle) {
         nextPuzzle();
@@ -1054,6 +1098,7 @@ function stopGameDueToNoLives() {
 }
 
 function useHintWithCoins() {
+    const t = translations[currentLang];
     if (coins >= 100) {
         coins -= 100;
         updateCoinsUI();
@@ -1062,28 +1107,29 @@ function useHintWithCoins() {
             messageElement.style.color = "var(--amber)";
         }
     } else {
-        messageElement.innerText = "❌ Not enough coins!";
+        messageElement.innerText = t.notEnoughCoins;
         messageElement.style.color = "var(--danger)";
     }
 }
 
 function skipPuzzleWithCoins() {
+    const t = translations[currentLang];
     if (coins >= 80) {
         coins -= 80;
         updateCoinsUI();
-        const t = translations[currentLang];
         messageElement.innerText = t.skipped + currentPuzzle.answer;
         messageElement.style.color = "var(--amber)";
         setTimeout(() => {
             nextPuzzle();
         }, 1500);
     } else {
-        messageElement.innerText = "❌ Not enough coins!";
+        messageElement.innerText = t.notEnoughCoins;
         messageElement.style.color = "var(--danger)";
     }
 }
 
 function buyItem(cost, action) {
+    const t = translations[currentLang];
     if (coins >= cost) {
         coins -= cost;
         updateCoinsUI();
@@ -1091,7 +1137,7 @@ function buyItem(cost, action) {
         messageElement.innerText = "✅ Purchased successfully!";
         messageElement.style.color = "var(--success)";
     } else {
-        messageElement.innerText = "❌ Not enough coins!";
+        messageElement.innerText = t.notEnoughCoins;
         messageElement.style.color = "var(--danger)";
     }
 }
