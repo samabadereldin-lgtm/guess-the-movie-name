@@ -447,3 +447,16 @@ input[type="text"]:focus {
     font-size: 16px;
     border: 1px solid #334155;
 }
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="ltr"] body {
+  text-align: left;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
